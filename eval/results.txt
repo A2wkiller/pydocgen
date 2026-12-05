@@ -1,0 +1,6 @@
+stdlib top-level modules scanned: 151; parsed: 151; importable oracle available: 151
+public classes+functions defined in module (oracle = import + inspect):
+  pydocgen   precision 0.923 recall 0.872  (tp 1427, fp 119, fn 210)
+  naive regex precision 0.931 recall 0.844  (tp 1381, fp 102, fn 256)
+docstring-presence agreement with oracle on matched names: 1395/1427 = 0.978
+robustness: 651 stdlib files; parsed 651; syntax errors skipped 0; unexpected crashes 0
