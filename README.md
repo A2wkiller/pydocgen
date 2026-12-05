@@ -26,6 +26,10 @@ What this shows honestly: for plain name extraction the AST approach is only abo
 
 Where the remaining misses come from: names built dynamically (assignments, class factories, C accelerator modules that re-export, such as `from _bisect import *`) cannot be seen without running code. Precision loses points for the same reason: the oracle sees the C version, whose `__module__` differs from the Python source.
 
+## Larger check on real code
+
+`python eval/run_sitepackages.py` ran pydocgen over 13,665 `.py` files from the installed third-party packages (3 site-packages roots) and rendered Markdown for each: 13,664 parsed and rendered, 1 skipped for a syntax error, 0 crashes, in 24 seconds. Docstring coverage over those files: 78,232 of 205,323 items documented (38.1%). This tests robustness only; there is no oracle for correctness at this scale.
+
 ## Tests
 
 `pip install pytest && pytest -q` (5 tests).
